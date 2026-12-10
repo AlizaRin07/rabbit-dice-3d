@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-us">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rabbit Dice in 3D · Zixi Zhang</title>
+
+    <!-- p5 core library -->
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.1/lib/p5.min.js"></script>
+    <!-- A-Frame core library -->
+    <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+    <!-- AFrameP5 library (same version as the class examples) -->
+    <script src="https://craignyu.github.io/aframep5/libraries/aframep5-v2.3.js"></script>
+    <!-- my p5 sketch -->
+    <script src="sketch.js?v=1"></script>
+
+    <style>
+        html, body { margin: 0; padding: 0; }
+        #help {
+            position: fixed; left: 12px; bottom: 12px; z-index: 10;
+            font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace;
+            color: #1c2340; background: rgba(251, 252, 254, .9);
+            border: 2px solid #1c2340; border-radius: 4px; padding: 8px 12px;
+        }
+    </style>
+</head>
+<body>
+    <div id="help">SPACE: roll the dice · Arrow keys: turn it · W A S D: move the camera · drag: look around</div>
+
+    <!-- the model is Draco-compressed to keep it small; this tells A-Frame where the decoder is -->
+    <a-scene id="VRScene" gltf-model="dracoDecoderPath: https://www.gstatic.com/draco/versioned/decoders/1.5.7/">
+        <a-assets id="VRAssets">
+            <!-- my rabbit dice: the white and red parts, converted from the 3MF print file to .glb -->
+            <a-asset-item id="dice" crossorigin="anonymous" src="models/rabbit-dice.glb"></a-asset-item>
+        </a-assets>
+    </a-scene>
+</body>
+</html>
